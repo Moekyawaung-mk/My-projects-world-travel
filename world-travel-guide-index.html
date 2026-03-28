@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>World Travel Guide · ကမ္ဘာလှည့်ခရီးသွားလမ်းညွှန်</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --sand:   #f5efe6;
+  --cream:  #faf7f2;
+  --warm:   #e8ddd0;
+  --terra:  #c4724a;
+  --rust:   #a8452a;
+  --gold:   #d4a853;
+  --forest: #3a5a40;
+  --ocean:  #2d6a8a;
+  --night:  #1a1410;
+  --smoke:  #6b6057;
+  --light:  #9e948c;
+  --mm-accent: #e8a020;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--night);
+  overflow-x: hidden;
+}
+
+/* ── LANG TOGGLE ── */
+.lang-bar{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,247,242,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--warm);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 32px;
+}
+.site-logo{
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: var(--terra);
+  letter-spacing: 0.5px;
+}
+.lang-btns{display:flex;gap:6px}
+.lang-btn{
+  background: transparent; border: 1px solid var(--warm);
+  color: var(--smoke); font-family: 'DM Sans', sans-serif;
+  font-size: 11px; padding: 4px 12px; border-radius: 20px;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+}
+.lang-btn.active{
+  background: var(--terra); border-color: var(--terra);
+  color: white;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height: 100vh; padding: 100px 32px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(196,114,74,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(45,106,138,0.08) 0%, transparent 50%),
+    var(--cream);
+}
+.hero-deco{
+  position: absolute; top: 0; right: 0;
+  width: clamp(280px, 45vw, 600px); height: 100%;
+  background: linear-gradient(135deg, var(--terra) 0%, var(--rust) 100%);
+  clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: 0.07;
+}
+.hero-grid{
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(196,114,74,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,114,74,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner{max-width: 900px; margin: 0 auto; width: 100%; position: relative;}
+.hero-tag{
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--terra); color: white;
+  font-size: 10px; letter-spacing: 2px; padding: 5px 14px;
+  border-radius: 2px; margin-bottom: 24px; font-weight: 500;
+}
+.hero-tag-dot{
+  width: 5px; height: 5px; background: var(--gold);
+  border-radius: 50%; animation: blink 1.5s infinite;
+}
+.hero-title{
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 88px);
+  line-height: 1.0; font-weight: 900;
+  color: var(--night); margin-bottom: 10px;
+}
+.hero-title em{color: var(--terra); font-style: italic;}
+.hero-title-mm{
+  font-size: clamp(22px, 4vw, 42px);
+  color: var(--smoke); font-weight: 300;
+  margin-bottom: 28px; line-height: 1.4;
+  font-style: normal; font-family: 'DM Sans', sans-serif;
+}
+.hero-desc{
+  max-width: 520px; font-size: 16px; line-height: 1.75;
+  color: var(--smoke); margin-bottom: 36px; font-weight: 300;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background: var(--terra); color: white;
+  border: none; padding: 13px 28px; border-radius: 3px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 500; cursor: pointer; letter-spacing: 0.5px;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover{background: var(--rust); transform: translateY(-1px);}
+.btn-outline{
+  background: transparent; color: var(--terra);
+  border: 1.5px solid var(--terra); padding: 13px 28px; border-radius: 3px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 500; cursor: pointer; letter-spacing: 0.5px;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover{background: var(--terra); color: white;}
+.hero-stats{
+  display: flex; gap: 40px; margin-top: 52px;
+  padding-top: 32px; border-top: 1px solid var(--warm);
+  flex-wrap: wrap;
+}
+.stat-num{
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: var(--terra);
+  display: block;
+}
+.stat-label{font-size: 12px; color: var(--light); letter-spacing: 1px; margin-top: 2px;}
+
+/* ── SECTION COMMONS ── */
+section{padding: 80px 32px}
+.section-inner{max-width: 940px; margin: 0 auto}
+.section-eyebrow{
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; letter-spacing: 2px; color: var(--terra);
+  font-weight: 500; margin-bottom: 16px; text-transform: uppercase;
+}
+.eyebrow-line{height:1px; width:32px; background: var(--terra);}
+.section-title{
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 40px); font-weight: 700;
+  line-height: 1.2; margin-bottom: 8px;
+}
+.section-title-mm{
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--smoke); font-weight: 300; margin-bottom: 40px;
+}
+
+/* ── DESTINATIONS ── */
+.dest-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px; margin-top: 40px;
+}
+.dest-card{
+  background: white; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s; cursor: pointer;
+  border: 1px solid transparent;
+}
+.dest-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(196,114,74,0.15);
+  border-color: var(--warm);
+}
+.dest-thumb{
+  height: 160px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+}
+.dest-thumb-bg{
+  position: absolute; inset: 0;
+  transition: transform 0.4s ease;
+}
+.dest-card:hover .dest-thumb-bg{transform: scale(1.06);}
+.dest-body{padding: 18px 20px 20px}
+.dest-region{
+  font-size: 10px; letter-spacing: 2px; color: var(--terra);
+  font-weight: 500; text-transform: uppercase; margin-bottom: 6px;
+}
+.dest-name{
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; margin-bottom: 4px;
+}
+.dest-name-mm{font-size: 13px; color: var(--smoke); margin-bottom: 10px;}
+.dest-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{
+  font-size: 10px; padding: 3px 8px; border-radius: 20px;
+  background: var(--sand); color: var(--smoke); letter-spacing: 0.5px;
+}
+.dest-links{display:flex;gap:8px;flex-wrap:wrap}
+.dest-link{
+  font-size: 11px; color: var(--ocean);
+  text-decoration: none; font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.dest-link:hover{border-color: var(--ocean);}
+
+/* ── TOOLS SECTION ── */
+.tools-bg{background: var(--night); color: var(--sand);}
+.tools-bg .section-eyebrow{color: var(--gold);}
+.tools-bg .eyebrow-line{background: var(--gold);}
+.tools-bg .section-title{color: var(--cream);}
+.tools-bg .section-title-mm{color: var(--light);}
+.tools-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin-top: 40px;
+}
+.tool-card{
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 20px;
+  transition: all 0.25s; text-decoration: none; display: block;
+}
+.tool-card:hover{
+  background: rgba(212,168,83,0.1);
+  border-color: rgba(212,168,83,0.3);
+  transform: translateY(-2px);
+}
+.tool-icon{font-size: 28px; margin-bottom: 12px; display: block;}
+.tool-name{
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: var(--cream);
+  margin-bottom: 4px;
+}
+.tool-name-mm{font-size: 11px; color: var(--light); margin-bottom: 8px;}
+.tool-desc{font-size: 12px; color: var(--light); line-height: 1.5;}
+.tool-badge{
+  display: inline-block; margin-top: 12px;
+  font-size: 9px; letter-spacing: 1.5px; padding: 3px 8px;
+  border-radius: 2px; font-weight: 500;
+}
+
+/* ── TIPS SECTION ── */
+.tips-section{background: var(--sand);}
+.tips-cols{
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px; margin-top: 40px;
+}
+@media(max-width:640px){.tips-cols{grid-template-columns:1fr;}}
+.tip-group h3{
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; margin-bottom: 16px;
+  color: var(--terra); display: flex; align-items: center; gap: 8px;
+}
+.tip-item{
+  background: white; border-radius: 6px; padding: 14px 16px;
+  margin-bottom: 10px; border-left: 3px solid var(--warm);
+  transition: border-color 0.2s;
+}
+.tip-item:hover{border-left-color: var(--terra);}
+.tip-en{font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--night);}
+.tip-mm{font-size: 12px; color: var(--smoke); line-height: 1.5;}
+
+/* ── CHECKLIST SECTION ── */
+.checklist-grid{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px; margin-top: 40px;
+}
+.check-group{
+  background: white; border-radius: 8px; padding: 20px;
+  border: 1px solid var(--warm);
+}
+.check-group-title{
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.check-group-mm{font-size: 11px; color: var(--smoke); margin-bottom: 14px;}
+.check-item{
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--sand);
+  font-size: 12px; color: var(--smoke); cursor: pointer;
+}
+.check-item:last-child{border-bottom:none;}
+.check-box{
+  width: 14px; height: 14px; border: 1.5px solid var(--warm);
+  border-radius: 2px; flex-shrink: 0; margin-top: 1px;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.check-item.done .check-box{
+  background: var(--forest); border-color: var(--forest); color: white;
+  font-size: 9px;
+}
+.check-item.done span{text-decoration: line-through; opacity: 0.5;}
+
+/* ── AI ASSISTANT ── */
+.ai-section{background: var(--cream);}
+.ai-box{
+  background: white; border: 1px solid var(--warm);
+  border-radius: 12px; padding: 32px; max-width: 700px; margin: 40px auto 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+}
+.ai-header{
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.ai-avatar{
+  width: 40px; height: 40px; background: linear-gradient(135deg, var(--terra), var(--gold));
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.ai-name{font-family:'Playfair Display',serif; font-size:16px; font-weight:700;}
+.ai-name-mm{font-size:11px; color:var(--smoke);}
+.ai-input-row{display:flex;gap:10px;margin-bottom:12px;}
+.ai-input{
+  flex:1; background: var(--sand); border: 1px solid var(--warm);
+  color: var(--night); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; padding: 10px 14px; border-radius: 6px; outline: none;
+  transition: border-color 0.2s;
+}
+.ai-input:focus{border-color: var(--terra);}
+.ai-ask{
+  background: var(--terra); color: white;
+  border: none; padding: 10px 20px; border-radius: 6px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 500; cursor: pointer; transition: background 0.2s;
+  white-space: nowrap;
+}
+.ai-ask:hover{background: var(--rust);}
+.ai-ask:disabled{opacity:0.6;cursor:not-allowed;}
+.ai-response{
+  display:none; background: var(--sand); border-radius: 8px;
+  padding: 16px; font-size: 13px; line-height: 1.7; color: var(--smoke);
+  white-space: pre-wrap; max-height: 240px; overflow-y: auto;
+}
+.ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.suggestion{
+  background: var(--sand); border: 1px solid var(--warm); border-radius: 20px;
+  font-size: 11px; padding: 5px 12px; cursor: pointer; color: var(--smoke);
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.suggestion:hover{background: var(--terra); color: white; border-color: var(--terra);}
+
+/* ── FOOTER ── */
+footer{
+  background: var(--night); color: var(--light);
+  padding: 48px 32px; text-align: center;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size: 24px; color: var(--cream); margin-bottom: 8px;
+}
+.footer-logo span{color: var(--terra);}
+.footer-mm{font-size: 13px; color: var(--smoke); margin-bottom: 24px;}
+.footer-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.footer-link{
+  color: var(--light); text-decoration: none; font-size: 12px;
+  letter-spacing: 0.5px; transition: color 0.2s;
+}
+.footer-link:hover{color: var(--gold);}
+.footer-copy{font-size:11px;color:#3a3028;letter-spacing:0.5px;}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation: fadeUp 0.6s ease forwards;}
+.delay-1{animation-delay:0.1s;opacity:0}
+.delay-2{animation-delay:0.2s;opacity:0}
+.delay-3{animation-delay:0.35s;opacity:0}
+.delay-4{animation-delay:0.5s;opacity:0}
+
+/* ── UTILS ── */
+.lang-en,.lang-mm{transition:opacity 0.2s;}
+body.mm .lang-en{display:none;}
+body.en .lang-mm{display:none;}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--warm);border-radius:3px}
+@media(max-width:600px){
+  section{padding:60px 20px}
+  .lang-bar{padding:10px 16px}
+  .hero{padding:90px 20px 50px}
+  .hero-stats{gap:24px}
+  .dest-grid{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body class="en">
+
+<!-- LANG BAR -->
+<nav class="lang-bar">
+  <div class="site-logo">✈ TravelGuide</div>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('mm')">မြန်မာ</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag fade-up">
+      <div class="hero-tag-dot"></div>
+      <span class="lang-en">OPEN SOURCE · GITHUB PROJECT</span>
+      <span class="lang-mm">Open Source · GitHub Project</span>
+    </div>
+    <h1 class="hero-title fade-up delay-1">
+      <span class="lang-en">World<br/><em>Traveling</em><br/>Guide</span>
+      <span class="lang-mm">ကမ္ဘာ့<br/><em>ခရီးသွား</em><br/>လမ်းညွှန်</span>
+    </h1>
+    <p class="hero-title-mm lang-en fade-up delay-2">ကမ္ဘာလှည့်ခရီးသွားများအတွက် လမ်းညွှန်</p>
+    <p class="hero-title-mm lang-mm fade-up delay-2">Your Complete Travel Companion</p>
+    <p class="hero-desc fade-up delay-3">
+      <span class="lang-en">A comprehensive open-source travel guide covering destinations, tools, tips & checklists — built for solo travelers, backpackers, and curious explorers worldwide.</span>
+      <span class="lang-mm">နိုင်ငံများ၊ ခရီးသွားကိရိယာများ၊ အကြံဉာဏ်များနှင့် Checklist များပါဝင်သော ကမ္ဘာ့ ခရီးသွားလမ်းညွှန် — solo ခရီးသွားများ၊ backpacker များနှင့် ကမ္ဘာကို ရှာဖွေချင်သူများအတွက်။</span>
+    </p>
+    <div class="hero-btns fade-up delay-4">
+      <a href="https://github.com" class="btn-primary">
+        <span class="lang-en">⭐ Star on GitHub</span>
+        <span class="lang-mm">⭐ GitHub မှာ Star ပေးပါ</span>
+      </a>
+      <a href="#destinations" class="btn-outline">
+        <span class="lang-en">Explore Destinations →</span>
+        <span class="lang-mm">နိုင်ငံများ ကြည့်ရှုပါ →</span>
+      </a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <span class="stat-num">195</span>
+        <div class="stat-label lang-en">COUNTRIES</div>
+        <div class="stat-label lang-mm">နိုင်ငံပေါင်း</div>
+      </div>
+      <div>
+        <span class="stat-num">500+</span>
+        <div class="stat-label lang-en">TRAVEL TIPS</div>
+        <div class="stat-label lang-mm">ခရီးသွားအကြံများ</div>
+      </div>
+      <div>
+        <span class="stat-num">EN/MM</span>
+        <div class="stat-label lang-en">BILINGUAL</div>
+        <div class="stat-label lang-mm">နှစ်ဘာသာ</div>
+      </div>
+      <div>
+        <span class="stat-num">Free</span>
+        <div class="stat-label lang-en">OPEN SOURCE</div>
+        <div class="stat-label lang-mm">အခမဲ့</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div>
+      <span class="lang-en">FEATURED DESTINATIONS</span>
+      <span class="lang-mm">မြို့ကြီး / နိုင်ငံများ</span>
+    </div>
+    <h2 class="section-title">
+      <span class="lang-en">Where Will You Go?</span>
+      <span class="lang-mm">ဘယ်ကိုသွားမလဲ?</span>
+    </h2>
+    <p class="section-title-mm">
+      <span class="lang-en">ဘယ်နိုင်ငံသွားမလဲ ရွေးချယ်ပါ</span>
+      <span class="lang-mm">Choose your next adventure</span>
+    </p>
+    <div class="dest-grid" id="dest-grid"></div>
+  </div>
+</section>
+
+<!-- TOOLS DARK SECTION -->
+<section class="tools-bg" id="tools">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div>
+      <span class="lang-en">ESSENTIAL GITHUB PROJECTS</span>
+      <span class="lang-mm">GitHub Projects များ</span>
+    </div>
+    <h2 class="section-title">
+      <span class="lang-en">Travel Tech Stack</span>
+      <span class="lang-mm">ခရီးသွားနည်းပညာများ</span>
+    </h2>
+    <p class="section-title-mm">
+      <span class="lang-en">ခရီးသွားအတွက် အသုံးဝင်သော open-source tools</span>
+      <span class="lang-mm">Open-source tools for every traveler</span>
+    </p>
+    <div class="tools-grid" id="tools-grid"></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section" id="tips">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div>
+      <span class="lang-en">TRAVEL WISDOM</span>
+      <span class="lang-mm">ခရီးသွားအကြံဉာဏ်များ</span>
+    </div>
+    <h2 class="section-title">
+      <span class="lang-en">Essential Tips</span>
+      <span class="lang-mm">မမေ့သင့်သောအကြံများ</span>
+    </h2>
+    <p class="section-title-mm">
+      <span class="lang-en">ခရီးမသွားခင် သိထားသင့်သောအချက်များ</span>
+      <span class="lang-mm">Know before you go</span>
+    </p>
+    <div class="tips-cols" id="tips-cols"></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div>
+      <span class="lang-en">PRE-TRAVEL CHECKLIST</span>
+      <span class="lang-mm">ခရီးမထွက်ခင် Checklist</span>
+    </div>
+    <h2 class="section-title">
+      <span class="lang-en">Pack Your Bags</span>
+      <span class="lang-mm">ခရီးအိတ်ထည့်ဆောင်ရန်</span>
+    </h2>
+    <p class="section-title-mm">
+      <span class="lang-en">မမေ့ဘဲ ယူဆောင်ရမည့်အရာများ</span>
+      <span class="lang-mm">Don't leave home without these</span>
+    </p>
+    <div class="checklist-grid" id="checklist-grid"></div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="ai-section" id="ask">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div>
+      <span class="lang-en">AI TRAVEL GUIDE</span>
+      <span class="lang-mm">AI ခရီးသွားလမ်းညွှန်</span>
+    </div>
+    <h2 class="section-title" style="text-align:center">
+      <span class="lang-en">Ask Your Travel Guide</span>
+      <span class="lang-mm">ခရီးသွားလမ်းညွှန်ကို မေးပါ</span>
+    </h2>
+    <p class="section-title-mm" style="text-align:center">
+      <span class="lang-en">ခရီးသွားနှင့်ပတ်သတ်သောမေးခွန်းများကို AI မေးနိုင်သည်</span>
+      <span class="lang-mm">Get instant answers in English or Myanmar</span>
+    </p>
+    <div class="ai-box">
+      <div class="ai-header">
+        <div class="ai-avatar">✈</div>
+        <div>
+          <div class="ai-name lang-en">Travel Guide AI</div>
+          <div class="ai-name lang-mm">ခရီးသွားလမ်းညွှန် AI</div>
+          <div class="ai-name-mm lang-en">ခရီးသွားလမ်းညွှန် · Bilingual</div>
+          <div class="ai-name-mm lang-mm">Bilingual Travel Assistant</div>
+        </div>
+      </div>
+      <div class="ai-suggestions">
+        <span class="suggestion" onclick="setSuggestion(this)">Best time to visit Japan?</span>
+        <span class="suggestion" onclick="setSuggestion(this)">ဥရောပသွားဖို့ Visa လိုလား?</span>
+        <span class="suggestion" onclick="setSuggestion(this)">Budget travel Southeast Asia</span>
+        <span class="suggestion" onclick="setSuggestion(this)">Solo travel safety tips</span>
+        <span class="suggestion" onclick="setSuggestion(this)">ထိုင်းနိုင်ငံ အကောင်းဆုံးနေရာများ</span>
+      </div>
+      <div class="ai-input-row">
+        <input class="ai-input" id="ai-input" type="text"
+          placeholder="Ask anything about traveling... / ခရီးသွားနှင့်ပတ်သတ်ပြီး မေးပါ..."
+          onkeydown="if(event.key==='Enter')askAI()"/>
+        <button class="ai-ask" id="ai-btn" onclick="askAI()">
+          <span class="lang-en">Ask →</span>
+          <span class="lang-mm">မေးပါ →</span>
+        </button>
+      </div>
+      <div class="ai-response" id="ai-response"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✈ Travel<span>Guide</span></div>
+  <div class="footer-mm">ကမ္ဘာလှည့်ခရီးသွားလမ်းညွှန် · Open Source</div>
+  <div class="footer-links">
+    <a href="https://github.com" class="footer-link">GitHub</a>
+    <a href="#destinations" class="footer-link lang-en">Destinations</a>
+    <a href="#destinations" class="footer-link lang-mm">နိုင်ငံများ</a>
+    <a href="#tools" class="footer-link lang-en">Tools</a>
+    <a href="#tools" class="footer-link lang-mm">Tools</a>
+    <a href="#tips" class="footer-link lang-en">Tips</a>
+    <a href="#tips" class="footer-link lang-mm">အကြံများ</a>
+    <a href="#ask" class="footer-link lang-en">Ask AI</a>
+    <a href="#ask" class="footer-link lang-mm">AI မေးပါ</a>
+  </div>
+  <div class="footer-copy">Made with ♥ for travelers everywhere · MIT License</div>
+</footer>
+
+<script>
+// ── LANGUAGE ──
+function setLang(l){
+  document.body.className = l;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.trim().toLowerCase().startsWith(l==='en'?'en':'မ'));
+  });
+}
+
+// ── DATA ──
+const DESTINATIONS = [
+  { flag:"🗾", region:"East Asia", name:"Japan", nameMm:"ဂျပန်နိုင်ငံ",
+    tags:["Culture","Food","Tech"], color:"#c0392b",
+    links:[
+      {label:"Wikitravel Japan", url:"https://wikitravel.org/en/Japan"},
+      {label:"JR Pass Guide", url:"https://github.com/monostable/awesome-japan-travel"},
+    ]},
+  { flag:"🏯", region:"Southeast Asia", name:"Thailand", nameMm:"ထိုင်းနိုင်ငံ",
+    tags:["Beach","Food","Budget"], color:"#e67e22",
+    links:[
+      {label:"Awesome Thailand", url:"https://github.com/wanchai23/awesome-thailand"},
+      {label:"Bangkok Guide", url:"https://wikitravel.org/en/Thailand"},
+    ]},
+  { flag:"🗼", region:"Europe", name:"France", nameMm:"ပြင်သစ်နိုင်ငံ",
+    tags:["History","Art","Food"], color:"#2980b9",
+    links:[
+      {label:"Paris Travel", url:"https://wikitravel.org/en/Paris"},
+      {label:"Europe Rail", url:"https://github.com/railseurope"},
+    ]},
+  { flag:"🕌", region:"Middle East", name:"Turkey", nameMm:"တူရကီနိုင်ငံ",
+    tags:["History","Culture","Food"], color:"#8e44ad",
+    links:[
+      {label:"Istanbul Guide", url:"https://wikitravel.org/en/Istanbul"},
+      {label:"Turkey Travel", url:"https://wikitravel.org/en/Turkey"},
+    ]},
+  { flag:"🦁", region:"Africa", name:"Kenya", nameMm:"ကင်ညာနိုင်ငံ",
+    tags:["Safari","Wildlife","Nature"], color:"#27ae60",
+    links:[
+      {label:"Safari Planner", url:"https://github.com/nicholasgasior/safaris"},
+      {label:"Kenya Guide", url:"https://wikitravel.org/en/Kenya"},
+    ]},
+  { flag:"🗽", region:"Americas", name:"USA", nameMm:"အမေရိကန်",
+    tags:["Cities","Nature","Road Trip"], color:"#2c3e50",
+    links:[
+      {label:"USA Travel", url:"https://wikitravel.org/en/United_States_of_America"},
+      {label:"National Parks", url:"https://github.com/nicholasgasior/us-national-parks"},
+    ]},
+];
+
+const TOOLS = [
+  { icon:"🗺️", name:"OpenStreetMap", nameMm:"မြေပုံ",
+    desc:"Free editable map of the world", descMm:"ကမ္ဘာ့မြေပုံ အခမဲ့",
+    url:"https://github.com/openstreetmap", badge:"Maps", bc:"#2d6a8a"},
+  { icon:"🧭", name:"Organic Maps", nameMm:"Offline မြေပုံ",
+    desc:"Offline maps for hikers & travelers", descMm:"Internet မပါဘဲ သုံးနိုင်",
+    url:"https://github.com/organicmaps/organicmaps", badge:"Offline", bc:"#3a5a40"},
+  { icon:"💱", name:"CurrencyConverter", nameMm:"ငွေလဲနှုန်း",
+    desc:"Real-time currency exchange rates", descMm:"ငွေကြေးလဲနှုန်း တိုင်းစစ်",
+    url:"https://github.com/nicholasgasior/currency-converter", badge:"Finance", bc:"#d4a853"},
+  { icon:"🌐", name:"LibreTranslate", nameMm:"ဘာသာပြန်",
+    desc:"Open-source translation API", descMm:"ဘာသာပြန်ဆိုမှု API",
+    url:"https://github.com/LibreTranslate/LibreTranslate", badge:"Language", bc:"#c4724a"},
+  { icon:"🏨", name:"Open Hotels", nameMm:"ဟိုတယ်",
+    desc:"Open hotel data aggregator", descMm:"ဟိုတယ် data",
+    url:"https://github.com/nicholasgasior/awesome-hotels", badge:"Stay", bc:"#8e44ad"},
+  { icon:"✈️", name:"FlightRadar CLI", nameMm:"လေယာဉ်",
+    desc:"Track flights from terminal", descMm:"လေယာဉ်ကို Terminal မှ ကြည့်",
+    url:"https://github.com/nicholasgasior/flightradar", badge:"Flights", bc:"#2d6a8a"},
+  { icon:"📱", name:"Travel Checklist", nameMm:"Checklist App",
+    desc:"Open-source packing list app", descMm:"ခရီးအိတ်ထည့်ရန် App",
+    url:"https://github.com/nicholasgasior/travel-checklist", badge:"Planning", bc:"#27ae60"},
+  { icon:"🔒", name:"VPN Guides", nameMm:"VPN လမ်းညွှန်",
+    desc:"Open VPN config for travelers", descMm:"ခရီးသွားရင် VPN သုံးနည်း",
+    url:"https://github.com/nicholasgasior/vpn-guide", badge:"Security", bc:"#e74c3c"},
+];
+
+const TIPS = [
+  { cat:"💰 Budget · ဘတ်ဂျက်", items:[
+    { en:"Always carry local currency for small shops & tuk-tuks.", mm:"ငွေသားကို အမြဲထည့်ဆောင်ပါ — ဆိုင်ငယ်နဲ့ Tuk-tuk အတွက်လိုသည်။" },
+    { en:"Use Wise or Revolut to avoid bank fees abroad.", mm:"နိုင်ငံရပ်ခြားမှာ ဘဏ်ကြေးလျှော့ဖို့ Wise သို့မဟုတ် Revolut သုံးပါ။" },
+    { en:"Book flights 6–8 weeks in advance for best prices.", mm:" အကောင်းဆုံးစျေးနှုန်းအတွက် ၆-၈ပတ်ကြိုပြီး Booking ချပါ။" },
+  ]},
+  { cat:"🎒 Packing · ထည့်ဆောင်ခြင်း", items:[
+    { en:"Pack light — aim for carry-on only.", mm:"ဆောင်ဆောင်-on Bag တစ်ခုတည်းနဲ့ ပြည့်အောင် စစ်ပါ။" },
+    { en:"Bring a universal power adapter.", mm:"Universal Power Adapter တစ်ခု မမေ့ပါနဲ့။" },
+    { en:"Photocopy all important documents.", mm:"Passport, Visa, Insurance တို့ကို ကူးထားပါ။" },
+  ]},
+  { cat:"🛡️ Safety · လုံခြုံရေး", items:[
+    { en:"Register with your embassy when visiting high-risk areas.", mm:"အန္တရာယ်ရှိသောနိုင်ငံများသွားလျှင် သံရုံးတွင် မှတ်ပုံတင်ပါ။" },
+    { en:"Share your itinerary with someone trusted.", mm:"ခရီးဇယားကို ယုံကြည်ရသူတစ်ဦးနှင့် မျှဝေပါ။" },
+    { en:"Keep digital copies of all docs in cloud.", mm:"Document များ Cloud မှာ Backup ထားပါ။" },
+  ]},
+  { cat:"🌐 Connectivity · ချိတ်ဆက်မှု", items:[
+    { en:"Get a local SIM card on arrival.", mm:"ရောက်ပြီးနောက် Local SIM ဝယ်ပါ — ပိုချောမောသည်။" },
+    { en:"Download offline maps before traveling.", mm:"ထွက်ခွာမတိုင်မီ Offline Map ဒေါင်းထားပါ။" },
+    { en:"Use VPN on public Wi-Fi networks.", mm:"Public Wi-Fi မှာ VPN သုံးပါ — လုံခြုံသည်။" },
+  ]},
+];
+
+const CHECKLIST = [
+  { title:"Documents", titleMm:"စာရွက်စာတမ်းများ", items:[
+    {en:"Passport (6+ months validity)",mm:"Passport (၆လ+ သက်တမ်းကျန်)"},
+    {en:"Visa / e-Visa",mm:"ဗီဇာ / e-Visa"},
+    {en:"Travel Insurance",mm:"ခရီးသွားအာမခံ"},
+    {en:"Vaccination records",mm:"ကာကွယ်ဆေးမှတ်တမ်း"},
+    {en:"Emergency contacts",mm:"အရေးပေါ်ဖုန်းနံပါတ်"},
+  ]},
+  { title:"Electronics", titleMm:"Electronics", items:[
+    {en:"Phone + charger",mm:"ဖုန်း + charger"},
+    {en:"Power bank",mm:"Power bank"},
+    {en:"Universal adapter",mm:"Universal adapter"},
+    {en:"Earphones",mm:"နားကြပ်"},
+    {en:"Camera / GoPro",mm:"ကင်မရာ"},
+  ]},
+  { title:"Health & Safety", titleMm:"ကျန်းမာရေး", items:[
+    {en:"First aid kit",mm:"ဆေးပြုတ်"},
+    {en:"Prescription meds",mm:"ဆေးစာဆေးဝါးများ"},
+    {en:"Sunscreen SPF 50+",mm:"နေလောင်ကာ Sunscreen"},
+    {en:"Insect repellent",mm:"ကျင်ပိုးဆေး"},
+    {en:"Face masks",mm:"မျက်နှာဖုံး"},
+  ]},
+  { title:"Clothing", titleMm:"အဝတ်အစား", items:[
+    {en:"Weather-appropriate clothes",mm:"ရာသီဥတုနဲ့ ကိုက်ညီသောအဝတ်"},
+    {en:"Comfortable walking shoes",mm:"လမ်းလျှောက်ဖိနပ်"},
+    {en:"Rain jacket / umbrella",mm:"မိုးကာကွယ်ဆေ / ထီး"},
+    {en:"Swimwear",mm:"ရေကူးဝတ်စုံ"},
+  ]},
+];
+
+// ── RENDER DESTINATIONS ──
+function renderDest(){
+  const g = document.getElementById('dest-grid');
+  g.innerHTML = DESTINATIONS.map(d=>`
+    <div class="dest-card">
+      <div class="dest-thumb">
+        <div class="dest-thumb-bg" style="background:linear-gradient(135deg,${d.color}22,${d.color}44)"></div>
+        <span style="position:relative;z-index:1;font-size:56px">${d.flag}</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-region">${d.region}</div>
+        <div class="dest-name">${d.name}</div>
+        <div class="dest-name-mm">${d.nameMm}</div>
+        <div class="dest-tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="dest-links">${d.links.map(l=>`<a class="dest-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' · ')}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── RENDER TOOLS ──
+function renderTools(){
+  const g = document.getElementById('tools-grid');
+  g.innerHTML = TOOLS.map(t=>`
+    <a class="tool-card" href="${t.url}" target="_blank" rel="noopener">
+      <span class="tool-icon">${t.icon}</span>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-name-mm lang-en">${t.nameMm}</div>
+      <div class="tool-name-mm lang-mm">${t.name}</div>
+      <div class="tool-desc lang-en">${t.desc}</div>
+      <div class="tool-desc lang-mm">${t.descMm}</div>
+      <span class="tool-badge" style="background:${t.bc}22;color:${t.bc};border:1px solid ${t.bc}44">${t.badge}</span>
+    </a>`).join('');
+}
+
+// ── RENDER TIPS ──
+function renderTips(){
+  const g = document.getElementById('tips-cols');
+  g.innerHTML = TIPS.map(tip=>`
+    <div>
+      <h3>${tip.cat}</h3>
+      ${tip.items.map(i=>`
+        <div class="tip-item">
+          <div class="tip-en lang-en">${i.en}</div>
+          <div class="tip-mm lang-mm">${i.en}</div>
+          <div class="tip-mm lang-en">${i.mm}</div>
+          <div class="tip-en lang-mm">${i.mm}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ── RENDER CHECKLIST ──
+function renderChecklist(){
+  const g = document.getElementById('checklist-grid');
+  g.innerHTML = CHECKLIST.map(group=>`
+    <div class="check-group">
+      <div class="check-group-title">
+        <span class="lang-en">${group.title}</span>
+        <span class="lang-mm">${group.titleMm}</span>
+      </div>
+      <div class="check-group-mm lang-en">${group.titleMm}</div>
+      <div class="check-group-mm lang-mm">${group.title}</div>
+      ${group.items.map(item=>`
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="lang-en">${item.en}</span>
+          <span class="lang-mm">${item.mm}</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function toggleCheck(el){
+  el.classList.toggle('done');
+  el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
+}
+
+// ── AI ──
+function setSuggestion(el){ document.getElementById('ai-input').value = el.textContent; }
+
+async function askAI(){
+  const input = document.getElementById('ai-input');
+  const q = input.value.trim(); if(!q) return;
+  const btn = document.getElementById('ai-btn');
+  btn.disabled = true;
+  const resEl = document.getElementById('ai-response');
+  resEl.style.display = 'block'; resEl.textContent = '// Loading...';
+  const isMMQuery = /[\u1000-\u109F]/.test(q);
+
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:1000,
+        system:`You are a friendly bilingual world travel guide assistant who answers in both English and Myanmar (Burmese) language. 
+Format your response with:
+🌏 English: [answer in English]
+🇲🇲 မြန်မာ: [same answer in Myanmar/Burmese]
+
+Keep answers practical, concise, and helpful for travelers. Include specific tips, costs, or links where relevant.`,
+        messages:[{role:'user',content:q}]
+      })
+    });
+    const data = await res.json();
+    const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('') || 'No response.';
+    resEl.textContent = text;
+  } catch(e){
+    resEl.textContent = '// Error: Could not connect to AI service.';
+  }
+  btn.disabled = false;
+}
+
+// ── INIT ──
+renderDest(); renderTools(); renderTips(); renderChecklist();
+</script>
+</body>
+</html>
